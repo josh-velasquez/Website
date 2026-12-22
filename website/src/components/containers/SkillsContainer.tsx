@@ -1,288 +1,87 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Container, Typography, Card, CardContent, Grid, Box } from '@mui/material';
-import {
-  Code as CodeIcon,
-  Storage as StorageIcon,
-  Cloud as CloudIcon,
-  Web as WebIcon,
-  Language as LanguageIcon,
-  Architecture as ArchitectureIcon,
-  Terminal as TerminalIcon,
-  DataObject as DataIcon,
-  Security as SecurityIcon,
-  Speed as SpeedIcon,
-  Api as ApiIcon,
-  AutoAwesome as TestingIcon,
-  Javascript as JavaScriptIcon,
-  IntegrationInstructions as TypeScriptIcon,
-  Storage as DatabaseIcon,
-  CloudQueue as AwsIcon,
-  Memory as RedisIcon,
-  Hub as GraphQLIcon,
-} from '@mui/icons-material';
 
-interface Skill {
-  name: string;
-  icon: React.ReactElement;
+interface SkillGroup {
+  label: string;
+  items: string[];
 }
 
-interface SkillCategory {
-  title: string;
-  icon: React.ReactElement;
-  skills: Skill[];
-}
-
-const skillCategories: SkillCategory[] = [
+const skillGroups: SkillGroup[] = [
   {
-    title: "Frontend Development",
-    icon: <WebIcon fontSize="large" />,
-    skills: [
-      { name: "React", icon: <WebIcon /> },
-      { name: "TypeScript", icon: <TypeScriptIcon /> },
-      { name: "Redux/Context API", icon: <DataIcon /> },
-      { name: "Responsive Design", icon: <SpeedIcon /> },
-      { name: "Material UI", icon: <LanguageIcon /> },
-    ]
+    label: 'Frontend & Mobile',
+    items: ['React', 'TypeScript', 'Flutter', 'Dart', 'Tailwind CSS', 'Redux / Context', 'Ionic', 'Leaflet / GIS'],
   },
   {
-    title: "Backend Development",
-    icon: <CodeIcon fontSize="large" />,
-    skills: [
-      { name: "Node.js/Express", icon: <JavaScriptIcon /> },
-      { name: "GraphQL", icon: <GraphQLIcon /> },
-      { name: "Spring Boot", icon: <CodeIcon /> },
-      { name: ".NET Core", icon: <CodeIcon /> },
-      { name: "RESTful APIs", icon: <ApiIcon /> },
-    ]
+    label: 'Backend & APIs',
+    items: ['Node.js', 'Express', 'GraphQL', 'REST APIs', '.NET / C#', 'Spring Boot'],
   },
   {
-    title: "Database & Cache",
-    icon: <StorageIcon fontSize="large" />,
-    skills: [
-      { name: "PostgreSQL", icon: <StorageIcon /> },
-      { name: "Redis", icon: <RedisIcon /> },
-      { name: "MySQL", icon: <DatabaseIcon /> },
-      { name: "Data Modeling", icon: <ArchitectureIcon /> },
-      { name: "Query Optimization", icon: <SpeedIcon /> },
-    ]
+    label: 'Data & Cloud',
+    items: ['PostgreSQL', 'MySQL', 'Redis', 'AWS', 'Docker', 'Kubernetes'],
   },
   {
-    title: "DevOps & Cloud",
-    icon: <CloudIcon fontSize="large" />,
-    skills: [
-      { name: "Docker", icon: <StorageIcon /> },
-      { name: "Kubernetes", icon: <CloudIcon /> },
-      { name: "AWS Services", icon: <AwsIcon /> },
-      { name: "CI/CD", icon: <TerminalIcon /> },
-      { name: "Infrastructure as Code", icon: <ArchitectureIcon /> },
-    ]
+    label: 'Engineering',
+    items: ['Microservices', 'CI/CD', 'System Design', 'Unit & Integration Testing', 'Query Optimization'],
   },
-  {
-    title: "Architecture",
-    icon: <ArchitectureIcon fontSize="large" />,
-    skills: [
-      { name: "Microservices", icon: <ApiIcon /> },
-      { name: "System Design", icon: <ArchitectureIcon /> },
-      { name: "Design Patterns", icon: <DataIcon /> },
-      { name: "Security", icon: <SecurityIcon /> },
-      { name: "Performance", icon: <SpeedIcon /> },
-    ]
-  },
-  {
-    title: "Testing & Quality",
-    icon: <TestingIcon fontSize="large" />,
-    skills: [
-      { name: "Unit Testing", icon: <TestingIcon /> },
-      { name: "Integration Testing", icon: <ApiIcon /> },
-      { name: "E2E Testing", icon: <SpeedIcon /> },
-      { name: "TDD", icon: <ArchitectureIcon /> },
-      { name: "Code Quality", icon: <SecurityIcon /> },
-    ]
-  }
 ];
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5
-    }
-  }
-};
 
 const SkillsContainer: React.FC = () => {
   return (
-    <Box
-      component="section"
+    <section
       id="skills"
-      sx={{
-        py: 12,
-        background: (theme) => theme.palette.background.default,
-        minHeight: '100vh',
-      }}
+      className="border-b border-white/[0.07] py-16 sm:py-24"
     >
-      <Container maxWidth="lg">
+      <div className="mx-auto max-w-4xl px-5 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Typography variant="h2" component="h2" align="center" sx={{ mb: 8 }}>
-            Technical Skills
-          </Typography>
+          <p className="mb-2 font-mono text-xs tracking-widest text-zinc-500 uppercase">
+            02 / Stack
+          </p>
+          <h2 className="font-display mb-10 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
+            Technical Stack
+          </h2>
         </motion.div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <Grid container spacing={4}>
-            {skillCategories.map((category, index) => (
-              <Grid item xs={12} sm={6} md={4} key={category.title}>
-                <motion.div variants={itemVariants}>
-                  <Card
-                    sx={{
-                      height: '100%',
-                      background: 'linear-gradient(145deg, rgba(31, 27, 46, 0.6) 0%, rgba(31, 27, 46, 0.9) 100%)',
-                      backdropFilter: 'blur(10px)',
-                      border: '1px solid rgba(149, 128, 255, 0.1)',
-                      boxShadow: '0 4px 30px rgba(0, 0, 0, 0.1)',
-                      position: 'relative',
-                      overflow: 'hidden',
-                      '&::before': {
-                        content: '""',
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        height: '100%',
-                        background: 'linear-gradient(90deg, transparent, rgba(149, 128, 255, 0.1), transparent)',
-                        transform: 'translateX(-100%)',
-                        transition: 'transform 0.5s ease',
-                      },
-                      transition: 'all 0.3s ease',
-                      '&:hover': {
-                        transform: 'translateY(-8px)',
-                        border: '1px solid rgba(149, 128, 255, 0.3)',
-                        boxShadow: '0 8px 30px rgba(149, 128, 255, 0.15)',
-                        '&::before': {
-                          transform: 'translateX(100%)',
-                        },
-                      },
-                    }}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {skillGroups.map((group, groupIndex) => (
+            <motion.div
+              key={group.label}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{
+                duration: 0.45,
+                delay: groupIndex * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              whileHover={{ y: -3 }}
+              className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 transition-colors hover:border-white/[0.16]"
+            >
+              <h3 className="mb-3.5 font-mono text-xs font-medium tracking-wider text-zinc-400 uppercase">
+                {group.label}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <motion.span
+                    key={item}
+                    whileHover={{ y: -1, scale: 1.03 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                    className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-xs text-zinc-200 transition-colors hover:border-white/20 hover:bg-white/[0.06]"
                   >
-                    <CardContent>
-                      <Box sx={{ 
-                        textAlign: 'center', 
-                        mb: 3,
-                        position: 'relative',
-                        '&::after': {
-                          content: '""',
-                          position: 'absolute',
-                          bottom: '-10px',
-                          left: '50%',
-                          width: '40px',
-                          height: '2px',
-                          background: 'linear-gradient(90deg, rgba(149, 128, 255, 0), rgba(149, 128, 255, 0.5), rgba(149, 128, 255, 0))',
-                          transform: 'translateX(-50%)',
-                        }
-                      }}>
-                        <Box sx={{ 
-                          color: 'primary.main',
-                          mb: 2,
-                          transform: 'scale(1.2)',
-                          '& > svg': {
-                            filter: 'drop-shadow(0 0 8px rgba(149, 128, 255, 0.5))',
-                          }
-                        }}>
-                          {category.icon}
-                        </Box>
-                        <Typography 
-                          variant="h6" 
-                          component="h3" 
-                          color="primary" 
-                          gutterBottom
-                          sx={{
-                            fontWeight: 600,
-                            textShadow: '0 0 20px rgba(149, 128, 255, 0.3)',
-                          }}
-                        >
-                          {category.title}
-                        </Typography>
-                      </Box>
-                      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                        {category.skills.map((skill) => (
-                          <Box
-                            key={skill.name}
-                            sx={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 2,
-                              p: 1.5,
-                              borderRadius: '8px',
-                              background: 'rgba(149, 128, 255, 0.03)',
-                              backdropFilter: 'blur(5px)',
-                              transition: 'all 0.3s ease',
-                              border: '1px solid rgba(149, 128, 255, 0.05)',
-                              '&:hover': {
-                                background: 'rgba(149, 128, 255, 0.1)',
-                                transform: 'translateX(8px)',
-                                border: '1px solid rgba(149, 128, 255, 0.2)',
-                                boxShadow: '0 4px 15px rgba(149, 128, 255, 0.1)',
-                              },
-                            }}
-                          >
-                            <Box sx={{ 
-                              color: 'primary.main',
-                              display: 'flex',
-                              alignItems: 'center',
-                              fontSize: '1.2rem',
-                              transition: 'all 0.2s ease',
-                              '& > svg': {
-                                filter: 'drop-shadow(0 0 4px rgba(149, 128, 255, 0.3))',
-                              },
-                              '&:hover': {
-                                transform: 'scale(1.1)',
-                                filter: 'drop-shadow(0 0 8px rgba(149, 128, 255, 0.5))',
-                              }
-                            }}>
-                              {skill.icon}
-                            </Box>
-                            <Typography sx={{ 
-                              fontWeight: 500,
-                              color: 'text.primary',
-                            }}>
-                              {skill.name}
-                            </Typography>
-                          </Box>
-                        ))}
-                      </Box>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              </Grid>
-            ))}
-          </Grid>
-        </motion.div>
-      </Container>
-    </Box>
+                    {item}
+                  </motion.span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 
-export default SkillsContainer; 
+export default SkillsContainer;

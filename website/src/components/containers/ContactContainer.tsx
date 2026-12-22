@@ -1,198 +1,131 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import {
-  Container,
-  Typography,
-  Box,
-  TextField,
-  Button,
-  Grid,
-  IconButton,
-  Snackbar,
-  Alert,
-} from "@mui/material";
-import {
-  GitHub,
-  LinkedIn,
-  Email,
-  Send,
-} from "@mui/icons-material";
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+
+// Assembled only on user interaction to keep the address out of static HTML and simple scrapers.
+const getContactEmail = (): string => {
+  const codes = [
+    106, 111, 115, 104, 118, 101, 108, 97, 115, 113, 117, 101, 122, 54,
+    64, 103, 109, 97, 105, 108, 46, 99, 111, 109,
+  ];
+  return String.fromCharCode(...codes);
+};
 
 const ContactContainer: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [snackbar, setSnackbar] = useState({
-    open: false,
-    message: "",
-    severity: "success" as "success" | "error",
-  });
+  const [copied, setCopied] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const handleOpenEmail = () => {
+    window.location.href = `mailto:${getContactEmail()}`;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    // For now, we'll just show a success message
-    setSnackbar({
-      open: true,
-      message: "Message sent successfully!",
-      severity: "success",
-    });
-    setFormData({ name: "", email: "", message: "" });
-  };
-
-  const handleCloseSnackbar = () => {
-    setSnackbar({ ...snackbar, open: false });
+  const handleCopyEmail = async () => {
+    const address = getContactEmail();
+    try {
+      await navigator.clipboard.writeText(address);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${address}`;
+    }
   };
 
   return (
-    <Box
-      component="section"
-      id="contact"
-      sx={{
-        py: 12,
-        background: (theme) => theme.palette.background.paper,
-      }}
-    >
-      <Container maxWidth="lg">
+    <section id="contact" className="py-16 sm:py-24">
+      <div className="mx-auto max-w-4xl px-5 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="rounded-2xl border border-white/[0.08] bg-[#111113] p-6 transition-colors hover:border-white/[0.14] sm:p-10"
         >
-          <Typography variant="h2" component="h2" align="center" gutterBottom>
-            Contact Me
-          </Typography>
-          <Typography
-            variant="body1"
-            color="text.secondary"
-            align="center"
-            sx={{ mb: 6 }}
-          >
-            Feel free to reach out for collaborations or just a friendly chat
-          </Typography>
+          <p className="mb-2 font-mono text-xs tracking-widest text-zinc-500 uppercase">
+            03 / Contact
+          </p>
+          <h2 className="font-display mb-3 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
+            Let's talk
+          </h2>
+          <p className="mb-8 max-w-lg text-sm leading-relaxed text-zinc-400">
+            Best way to reach me is by email or LinkedIn. Happy to chat about
+            software engineering roles, architecture, or interesting projects.
+          </p>
 
-          <Grid container spacing={4}>
-            <Grid item xs={12} md={6}>
-              <Box
-                component="form"
-                onSubmit={handleSubmit}
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 2,
-                }}
-              >
-                <TextField
-                  required
-                  fullWidth
-                  label="Name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  variant="outlined"
-                />
-                <TextField
-                  required
-                  fullWidth
-                  label="Email"
-                  name="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  variant="outlined"
-                />
-                <TextField
-                  required
-                  fullWidth
-                  label="Message"
-                  name="message"
-                  multiline
-                  rows={4}
-                  value={formData.message}
-                  onChange={handleChange}
-                  variant="outlined"
-                />
-                <Button
-                  type="submit"
-                  variant="contained"
-                  size="large"
-                  startIcon={<Send />}
-                  sx={{ alignSelf: "flex-start" }}
-                >
-                  Send Message
-                </Button>
-              </Box>
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 3,
-                  height: "100%",
-                }}
-              >
-                <Typography variant="h5" gutterBottom>
-                  Connect With Me
-                </Typography>
-                <Box sx={{ display: "flex", gap: 2 }}>
-                  <IconButton
-                    href="https://github.com/josh-velasquez"
-                    target="_blank"
-                    color="primary"
-                    size="large"
+          <div className="flex flex-wrap items-center gap-3">
+            <motion.button
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              type="button"
+              onClick={handleOpenEmail}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-zinc-50 px-4 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
+            >
+              <Mail className="h-4 w-4" />
+              Email me
+            </motion.button>
+
+            <motion.button
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-zinc-100 transition-colors hover:border-white/30 hover:bg-white/[0.04]"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {copied ? (
+                  <motion.span
+                    key="copied"
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.85 }}
+                    transition={{ duration: 0.15 }}
+                    className="inline-flex items-center gap-2"
                   >
-                    <GitHub fontSize="large" />
-                  </IconButton>
-                  <IconButton
-                    href="https://linkedin.com/in/josh-velasquez"
-                    target="_blank"
-                    color="primary"
-                    size="large"
+                    <Check className="h-4 w-4 text-emerald-400" />
+                    Email copied
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="copy"
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.85 }}
+                    transition={{ duration: 0.15 }}
+                    className="inline-flex items-center gap-2"
                   >
-                    <LinkedIn fontSize="large" />
-                  </IconButton>
-                  <IconButton
-                    href="mailto:joshvelasquez6@gmail.com"
-                    color="primary"
-                    size="large"
-                  >
-                    <Email fontSize="large" />
-                  </IconButton>
-                </Box>
-                <Typography variant="body1" color="text.secondary">
-                  I'm always open to discussing new projects, creative ideas or
-                  opportunities to be part of your visions.
-                </Typography>
-              </Box>
-            </Grid>
-          </Grid>
+                    <Copy className="h-4 w-4 text-zinc-400" />
+                    Copy email
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.button>
+
+            <motion.a
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              href="https://github.com/josh-velasquez"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-zinc-100 transition-colors hover:border-white/30 hover:bg-white/[0.04]"
+            >
+              GitHub
+              <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </motion.a>
+
+            <motion.a
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              href="https://linkedin.com/in/joshleevelasquez"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-zinc-100 transition-colors hover:border-white/30 hover:bg-white/[0.04]"
+            >
+              LinkedIn
+              <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </motion.a>
+          </div>
         </motion.div>
-      </Container>
-      <Snackbar
-        open={snackbar.open}
-        autoHideDuration={6000}
-        onClose={handleCloseSnackbar}
-      >
-        <Alert
-          onClose={handleCloseSnackbar}
-          severity={snackbar.severity}
-          sx={{ width: "100%" }}
-        >
-          {snackbar.message}
-        </Alert>
-      </Snackbar>
-    </Box>
+      </div>
+    </section>
   );
 };
 
-export default ContactContainer; 
+export default ContactContainer;

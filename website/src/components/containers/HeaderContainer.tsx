@@ -1,216 +1,183 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { AppBar, Toolbar, Typography, Button, Container, Box, IconButton } from '@mui/material';
-import { Code, GitHub, LinkedIn } from '@mui/icons-material';
+import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
+import { Github, Linkedin, Menu, X } from 'lucide-react';
+
+const navItems = [
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Stack' },
+  { id: 'contact', label: 'Contact' },
+];
 
 const HeaderContainer: React.FC = () => {
   const [activeSection, setActiveSection] = useState('');
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['about', 'skills', 'projects', 'experience'];
-      const scrollPosition = window.scrollY + 100;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
 
-      for (const section of sections) {
-        const element = document.getElementById(section);
+      if (atBottom) {
+        setActiveSection(navItems[navItems.length - 1].id);
+        return;
+      }
+
+      const scrollPosition = window.scrollY + 160;
+
+      for (const item of navItems) {
+        const element = document.getElementById(item.id);
         if (element) {
           const top = element.offsetTop;
           const height = element.offsetHeight;
-          
           if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
+            setActiveSection(item.id);
+            return;
           }
         }
       }
+
+      if (window.scrollY < 200) {
+        setActiveSection('');
+      }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <>
-      <AppBar 
-        position="fixed" 
-        color="transparent" 
-        elevation={0} 
-        sx={{ 
-          backdropFilter: 'blur(8px)',
-          background: 'rgba(17, 17, 23, 0.8)',
-        }}
-      >
-        <Toolbar>
-          <Container maxWidth="lg" sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Typography variant="h6" component="div" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Code /> JV
-            </Typography>
-            <Box sx={{ display: 'flex', gap: 2 }}>
-              {['about', 'skills', 'projects', 'experience'].map((section) => (
-                <Button
-                  key={section}
-                  href={`#${section}`}
-                  color="inherit"
-                  sx={{
-                    position: 'relative',
-                    textTransform: 'capitalize',
-                    '&::after': {
-                      content: '""',
-                      position: 'absolute',
-                      width: '100%',
-                      height: '2px',
-                      bottom: 0,
-                      left: 0,
-                      backgroundColor: 'primary.main',
-                      transform: activeSection === section ? 'scaleX(1)' : 'scaleX(0)',
-                      transformOrigin: 'bottom right',
-                      transition: 'transform 0.3s ease',
-                    },
-                    '&:hover::after': {
-                      transform: 'scaleX(1)',
-                      transformOrigin: 'bottom left',
-                    },
-                  }}
-                >
-                  {section}
-                </Button>
-              ))}
-            </Box>
-            <Box sx={{ display: 'flex', gap: 1 }}>
-              <IconButton 
-                color="inherit" 
-                href="https://github.com/josh-velasquez" 
-                target="_blank"
-                sx={{ 
-                  transition: 'all 0.3s ease',
-                  '&:hover': { 
-                    color: 'primary.main',
-                    transform: 'translateY(-2px)',
-                  }
-                }}
-              >
-                <GitHub />
-              </IconButton>
-              <IconButton 
-                color="inherit" 
-                href="https://linkedin.com/in/joshleevelasquez" 
-                target="_blank"
-                sx={{ 
-                  transition: 'all 0.3s ease',
-                  '&:hover': { 
-                    color: 'primary.main',
-                    transform: 'translateY(-2px)',
-                  }
-                }}
-              >
-                <LinkedIn />
-              </IconButton>
-            </Box>
-          </Container>
-        </Toolbar>
-      </AppBar>
+    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#0A0A0B]/80 backdrop-blur-md">
+      {/* Scroll progress indicator */}
+      <motion.div
+        style={{ scaleX }}
+        className="absolute right-0 bottom-0 left-0 h-[1.5px] origin-left bg-gradient-to-r from-zinc-500 via-zinc-200 to-white"
+      />
 
-      <Box
-        component="header"
-        sx={{
-          minHeight: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: 'linear-gradient(135deg, #13111C 0%, #1F1B2E 100%)',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        {[...Array(20)].map((_, i) => (
-          <motion.div
-            key={i}
-            style={{
-              position: 'absolute',
-              width: Math.random() * 3 + 1,
-              height: Math.random() * 3 + 1,
-              background: 'rgba(149, 128, 255, 0.3)',
-              borderRadius: '50%',
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, -30, 0],
-              opacity: [0.3, 1, 0.3],
-              scale: [1, 1.5, 1],
-            }}
-            transition={{
-              duration: Math.random() * 3 + 2,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: Math.random() * 2,
-            }}
-          />
-        ))}
-
-        <motion.div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: 'radial-gradient(circle at 50% 50%, rgba(149, 128, 255, 0.1) 0%, rgba(17, 17, 23, 0) 70%)',
-          }}
-          animate={{
-            opacity: [0.5, 0.8, 0.5],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-
-        <motion.div
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          style={{ position: 'relative', zIndex: 1 }}
+      <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-5 sm:px-6">
+        <a
+          href="#top"
+          className="font-display text-[0.95rem] font-semibold tracking-tight text-zinc-100 transition-colors hover:text-white"
         >
-          <Typography variant="h1" component="h1" sx={{ 
-            mb: 2,
-            textShadow: '0 0 10px rgba(149, 128, 255, 0.3)',
-            color: '#ffffff',
-          }}>
-            Josh Velasquez
-          </Typography>
-          <Typography variant="h2" component="h2" sx={{ 
-            mb: 4,
-            textShadow: '0 0 8px rgba(149, 128, 255, 0.2)',
-            color: '#9580FF',
-          }}>
-            Full Stack Developer
-          </Typography>
+          Josh Velasquez
+        </a>
 
+        <nav className="hidden items-center gap-1 sm:flex" aria-label="Primary">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`relative rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                  isActive ? 'text-zinc-50' : 'text-zinc-400 hover:text-zinc-100'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavPill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 -z-10 rounded-md bg-white/[0.08]"
+                  />
+                )}
+                {item.label}
+              </a>
+            );
+          })}
+
+          <span className="mx-2 h-4 w-px bg-white/10" aria-hidden="true" />
+
+          <motion.a
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.94 }}
+            href="https://github.com/josh-velasquez"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="rounded-md p-2 text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-zinc-100"
+          >
+            <Github className="h-4 w-4" />
+          </motion.a>
+          <motion.a
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.94 }}
+            href="https://linkedin.com/in/joshleevelasquez"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="rounded-md p-2 text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-zinc-100"
+          >
+            <Linkedin className="h-4 w-4" />
+          </motion.a>
+        </nav>
+
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
+          className="inline-flex cursor-pointer rounded-md p-2 text-zinc-300 transition-colors hover:bg-white/[0.06] sm:hidden"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {mobileOpen && (
           <motion.div
-            style={{
-              width: '100px',
-              height: '4px',
-              background: 'linear-gradient(90deg, rgba(149, 128, 255, 0.8) 0%, rgba(149, 128, 255, 0.2) 100%)',
-              margin: '0 auto',
-              borderRadius: '2px',
-            }}
-            animate={{
-              width: ['100px', '200px', '100px'],
-              opacity: [0.5, 1, 0.5],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          />
-        </motion.div>
-      </Box>
-    </>
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-white/[0.07] bg-[#0F0F11] px-5 sm:hidden"
+          >
+            <div className="py-4">
+              <div className="flex flex-col gap-1">
+                {navItems.map((item) => (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-md px-3 py-2 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/[0.05] hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+              <div className="mt-3 flex items-center gap-2 border-t border-white/[0.07] pt-3">
+                <a
+                  href="https://github.com/josh-velasquez"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm text-zinc-400 hover:text-zinc-100"
+                >
+                  <Github className="h-4 w-4" />
+                  GitHub
+                </a>
+                <a
+                  href="https://linkedin.com/in/joshleevelasquez"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm text-zinc-400 hover:text-zinc-100"
+                >
+                  <Linkedin className="h-4 w-4" />
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
 
-export default HeaderContainer; 
+export default HeaderContainer;

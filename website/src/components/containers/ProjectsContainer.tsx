@@ -1,183 +1,159 @@
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  Container,
-  Typography,
-  Card,
-  CardContent,
-  CardMedia,
-  Grid,
-  Button,
-  Box,
-  Chip,
-} from "@mui/material";
-import { GitHub, Launch } from "@mui/icons-material";
-import twijjImage from "../../assets/twijj.png";
-import typingDuckImage from "../../assets/typingduck.png";
-import fibleImage from "../../assets/fiblepage.png";
-import colourPickImage from "../../assets/colourpick.png";
-import keyloggerImage from "../../assets/keylogger.png";
-import strackerImage from "../../assets/stracker.png";
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Github } from 'lucide-react';
+import twijjImage from '../../assets/twijj.png';
+import typingDuckImage from '../../assets/typingduck.png';
+import fibleImage from '../../assets/fiblepage.png';
+import colourPickImage from '../../assets/colourpick.png';
+import keyloggerImage from '../../assets/keylogger.png';
+import strackerImage from '../../assets/stracker.png';
 
 interface Project {
   title: string;
   description: string;
   technologies: string[];
   image: string;
-  githubLink: string;
+  githubLink?: string;
   liveLink?: string;
 }
 
 const projects: Project[] = [
   {
-    title: "Twijj",
+    title: 'Twijj',
     description:
-      "Full-stack streaming platform with React, Node.js, and Firebase. Features include live streaming, live chatting, user authentication, google auth integration, and more.",
-    technologies: ["React", "Node.js", "Firebase", "Redux"],
+      'Full-stack live streaming app with real-time chat, Google OAuth, and user channels.',
+    technologies: ['React', 'Node.js', 'Firebase', 'Redux'],
     image: twijjImage,
-    githubLink: "https://github.com/josh-velasquez/Twijj",
+    githubLink: 'https://github.com/josh-velasquez/Twijj',
   },
   {
-    title: "Typing Duck",
-    description: "Typing test and typing speed test with React.",
-    technologies: ["TypeScript", "React", "Material UI"],
+    title: 'Typing Duck',
+    description:
+      'Browser-based typing speed and accuracy trainer with live WPM tracking.',
+    technologies: ['TypeScript', 'React', 'Material UI'],
     image: typingDuckImage,
-    githubLink: "https://github.com/josh-velasquez/TypingDuck",
-    liveLink: "https://josh-velasquez.github.io/TypingDuck/",
+    githubLink: 'https://github.com/josh-velasquez/TypingDuck',
+    liveLink: 'https://josh-velasquez.github.io/TypingDuck/',
   },
   {
-    title: "Fible",
+    title: 'Fible',
     description:
-      "Full-stack recipe sharing platform with React, .NET, and SQLite.",
-    technologies: ["TypeScript", "React", ".NET", "SQLite", "Material UI"],
+      'Recipe-sharing web application backed by a .NET REST API and SQLite.',
+    technologies: ['TypeScript', 'React', '.NET', 'SQLite'],
     image: fibleImage,
-    githubLink: "https://github.com/josh-velasquez/Fible",
+    githubLink: 'https://github.com/josh-velasquez/Fible',
   },
   {
-    title: "Stracker",
+    title: 'Stracker',
     description:
-      "Stock tracker application with JavaScript. Utilizes Yahoo Finance API to fetch stock data and GMail integration to send email alerts.",
-    technologies: ["JavaScript", "HTML", "CSS"],
+      'Stock watchlist tool using Yahoo Finance data with automated Gmail price alerts.',
+    technologies: ['JavaScript', 'HTML', 'CSS'],
     image: strackerImage,
-    githubLink: "https://github.com/yourusername/project4",
   },
   {
-    title: "Colour Pick",
+    title: 'Colour Pick',
     description:
-      "Colour picker application for determining the dominant colour of an image.",
-    technologies: ["WPF", "C#"],
+      'Desktop utility that extracts the dominant colour palette from any image.',
+    technologies: ['C#', 'WPF'],
     image: colourPickImage,
-    githubLink: "https://github.com/josh-velasquez/ColourPick",
+    githubLink: 'https://github.com/josh-velasquez/ColourPick',
   },
   {
-    title: "KeyLogger",
+    title: 'KeyLogger',
     description:
-      "Logs keystrokes indiscreetly or discreetly with customizable settings.",
-    technologies: ["WPF", "C#"],
+      'Configurable Windows desktop utility exploring low-level keyboard hooks.',
+    technologies: ['C#', 'WPF'],
     image: keyloggerImage,
-    githubLink: "https://github.com/josh-velasquez/KeyLogger",
+    githubLink: 'https://github.com/josh-velasquez/KeyLogger',
   },
 ];
 
 const ProjectsContainer: React.FC = () => {
   return (
-    <Box
-      component="section"
+    <section
       id="projects"
-      sx={{
-        py: 8,
-        background: (theme) => theme.palette.background.paper,
-      }}
+      className="border-b border-white/[0.07] py-16 sm:py-24"
     >
-      <Container maxWidth="lg">
-        <Typography variant="h2" component="h2" align="center" sx={{ mb: 6 }}>
-          Featured Projects
-        </Typography>
-        <Grid container spacing={4}>
+      <div className="mx-auto max-w-4xl px-5 sm:px-6">
+        <p className="mb-2 font-mono text-xs tracking-widest text-zinc-500 uppercase">
+          02 / Projects
+        </p>
+        <h2 className="font-display mb-3 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
+          Selected Projects
+        </h2>
+        <p className="mb-10 max-w-lg text-sm text-zinc-400">
+          Personal experiments and side projects built outside of day-to-day work.
+        </p>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {projects.map((project, index) => (
-            <Grid item xs={12} md={6} key={project.title}>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2, duration: 0.5 }}
-              >
-                <Card
-                  sx={{
-                    height: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    transition: "0.3s",
-                    "&:hover": {
-                      transform: "translateY(-8px)",
-                    },
-                  }}
-                >
-                  <CardMedia
-                    component="img"
-                    height="200"
-                    image={project.image}
-                    alt={project.title}
-                    sx={{
-                      objectFit: "cover",
-                    }}
-                  />
-                  <CardContent
-                    sx={{
-                      flexGrow: 1,
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "space-between",
-                      height: "300px",
-                    }}
-                  >
-                    <Box>
-                      <Typography variant="h5" component="h3" gutterBottom>
-                        {project.title}
-                      </Typography>
-                      <Typography
-                        variant="body1"
-                        color="text.secondary"
-                        sx={{ mb: 2 }}
-                      >
-                        {project.description}
-                      </Typography>
-                      <Box
-                        sx={{ mb: 2, display: "flex", flexWrap: "wrap", gap: 1 }}
-                      >
-                        {project.technologies.map((tech) => (
-                          <Chip key={tech} label={tech} size="small" />
-                        ))}
-                      </Box>
-                    </Box>
-                    <Box sx={{ display: "flex", gap: 2, mt: "auto" }}>
-                      <Button
-                        variant="contained"
-                        startIcon={<GitHub />}
+            <motion.article
+              key={project.title}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.35, delay: index * 0.04 }}
+              className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#111113] transition-colors hover:border-white/[0.18]"
+            >
+              <div className="aspect-[16/10] overflow-hidden border-b border-white/[0.06] bg-zinc-900">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="flex flex-1 flex-col p-5">
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <h3 className="font-display text-lg font-semibold tracking-tight text-zinc-100">
+                    {project.title}
+                  </h3>
+                  <div className="flex items-center gap-3">
+                    {project.githubLink && (
+                      <a
                         href={project.githubLink}
                         target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-zinc-400 transition-colors hover:text-zinc-100"
                       >
+                        <Github className="h-3.5 w-3.5" />
                         Code
-                      </Button>
-                      {project.liveLink && (
-                        <Button
-                          variant="outlined"
-                          startIcon={<Launch />}
-                          href={project.liveLink}
-                          target="_blank"
-                        >
-                          Live Demo
-                        </Button>
-                      )}
-                    </Box>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </Grid>
+                      </a>
+                    )}
+                    {project.liveLink && (
+                      <a
+                        href={project.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 text-xs font-medium text-zinc-100 transition-colors hover:text-zinc-300"
+                      >
+                        Live
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <p className="mb-5 flex-1 text-sm leading-relaxed text-zinc-400">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {project.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[0.72rem] text-zinc-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.article>
           ))}
-        </Grid>
-      </Container>
-    </Box>
+        </div>
+      </div>
+    </section>
   );
 };
 
